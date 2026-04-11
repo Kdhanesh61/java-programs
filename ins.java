@@ -1,46 +1,59 @@
-
+import java.util.Scanner;
 class A
 {
-   int a=10;
-   int b=15;
+   static  Scanner sc=new Scanner(System.in);
+   static int a = sc.nextInt();
+   String s= sc.next();
+
+
    void m1()
    {
-    
+       System.out.print("M1 method");
    }
-   A(int s)
+
+   A(int e)
    {
-     
+      System.out.print(e);
+      System.out.print("A cons");
    }
-   
 }
+
 class B extends A
 {
-    int c=20;
-    int d=30;
-    void m2()
-    {
-       System.out.println(c);
-       System.out.println(d);
-       System.out.println(a);
-       System.out.println(b);
-    }
-    B(int z)
-    {
-       super("Hello");
-    }
-    
-    B(String f)
-    {
-      super(100);
-    }
-    B()
-    {
-       super(56);
-    }
+   char ch = sc.next().charAt(0);
+   static boolean d = sc.nextBoolean();
+
+   void m2()
+   {
+      System.out.println(s);
+      System.out.println(ch);
+   }
+
+   B(float z)
+   {
+      super(sc.nextInt()); 
+      System.out.print(z);
+   }
+
+   B(String s)
+   {
+      this(sc.nextFloat());
+      System.out.print(s);
+   }
+
+   B()
+   {
+      this(sc.next());
+   }
+   public static void main(String[] args)
+   {
+      System.out.print(a);
+      System.out.print(d);
+      B obj = new B();
+      obj.m2();
+      obj.m1();
+   }
+
 }
-public static void main(String[] args)
-{
-     B obj=new B(25);
-     obj.m2();
-     obj.m1();
-}       
+
+  
